@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #FAF7F2; color: #111010; font-family: Archivo, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  a { color: #111010; text-decoration: none; }
+  a:hover { color: #E4552C; }
+  ::selection { background: #D8F24B; color: #111010; }
+  @keyframes sq-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes sq-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes sq-bar { 0%,100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+  @keyframes sq-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  #nav-full { display: flex; }
+  #nav-toggle { display: none; }
+  @media (max-width: 760px) {
+    #nav-full { display: none; }
+    #nav-toggle { display: flex; }
+  }
+  #domains-grid > article:nth-child(1) { animation-delay: 0ms; }
+  #domains-grid > article:nth-child(2) { animation-delay: 60ms; }
+  #domains-grid > article:nth-child(3) { animation-delay: 120ms; }
+  #domains-grid > article:nth-child(4) { animation-delay: 180ms; }
+  #domains-grid > article:nth-child(5) { animation-delay: 240ms; }
+  #domains-grid > article:nth-child(6) { animation-delay: 300ms; }
+  #reels-grid > a:nth-child(1) { animation-delay: 0ms; }
+  #reels-grid > a:nth-child(2) { animation-delay: 80ms; }
+  #reels-grid > a:nth-child(3) { animation-delay: 160ms; }
+  #reels-grid > a:nth-child(4) { animation-delay: 240ms; }
+  #reasons-list > div:nth-child(1) { animation-delay: 0ms; }
+  #reasons-list > div:nth-child(2) { animation-delay: 90ms; }
+  #reasons-list > div:nth-child(3) { animation-delay: 180ms; }
+  #steps-grid > div:nth-child(1) { animation-delay: 0ms; }
+  #steps-grid > div:nth-child(2) { animation-delay: 70ms; }
+  #steps-grid > div:nth-child(3) { animation-delay: 140ms; }
+  #steps-grid > div:nth-child(4) { animation-delay: 210ms; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+.hv1 { border-bottom:2px solid transparent; }
+  .hv1:hover { border-bottom:2px solid #D8F24B; color:#111010; }
+  .hv2 { border-bottom:2px solid transparent; }
+  .hv2:hover { border-bottom:2px solid #D8F24B; color:#111010; }
+  .hv3 { border-bottom:2px solid transparent; }
+  .hv3:hover { border-bottom:2px solid #D8F24B; color:#111010; }
+  .hv4 { border-bottom:2px solid transparent; }
+  .hv4:hover { border-bottom:2px solid #D8F24B; color:#111010; }
+  .hv5 { background:#111010; color:#FAF7F2; }
+  .hv5:hover { background:#E4552C; color:#FFFFFF; }
+  .hv6 { background:#111010; color:#FAF7F2; }
+  .hv6:hover { background:#E4552C; color:#FFFFFF; }
+  .hv7 { border-bottom:2px solid #111010; }
+  .hv7:hover { border-bottom:2px solid #E4552C; }
+  .hv8 { background:#FAF7F2; }
+  .hv8:hover { background:#111010; color:#FAF7F2; }
+  .hv9 { background:#FAF7F2; }
+  .hv9:hover { background:#111010; color:#FAF7F2; }
+  .hv10 { background:#FAF7F2; }
+  .hv10:hover { background:#111010; color:#FAF7F2; }
+  .hv11 { background:#FAF7F2; }
+  .hv11:hover { background:#111010; color:#FAF7F2; }
+  .hv12 { background:#FAF7F2; }
+  .hv12:hover { background:#111010; color:#FAF7F2; }
+  .hv13 { background:#FAF7F2; }
+  .hv13:hover { background:#111010; color:#FAF7F2; }
+  .hv14 { border-bottom:2px solid #111010; }
+  .hv14:hover { border-bottom:2px solid #E4552C; }
+  .hv15 { background:#FAF7F2; }
+  .hv15:hover { background:#D8F24B; }
+  .hv16 { background:#FAF7F2; }
+  .hv16:hover { background:#D8F24B; }
+  .hv17 { background:#FAF7F2; }
+  .hv17:hover { background:#D8F24B; }
+  .hv18 { background:#FAF7F2; }
+  .hv18:hover { background:#D8F24B; }
+  .hv19 { background:transparent; }
+  .hv19:hover { background:#111010; color:#FAF7F2; }
+  .hv20 { background:transparent; }
+  .hv20:hover { background:#111010; color:#FAF7F2; }
+  .hv21:hover { transform:translateY(-4px); }
+  .hv22 { filter:grayscale(1); }
+  .hv22:hover { transform:scale(1.05); filter:grayscale(0); }
+  .hv23:hover { transform:translateY(-4px); }
+  .hv24 { filter:grayscale(1); }
+  .hv24:hover { transform:scale(1.05); filter:grayscale(0); }
+  .hv25:hover { transform:translateY(-4px); }
+  .hv26 { filter:grayscale(1); }
+  .hv26:hover { transform:scale(1.05); filter:grayscale(0); }
+  .hv27 { border-bottom:2px solid #111010; }
+  .hv27:hover { border-bottom:2px solid #FAF7F2; }
+  .hv28 { background:#111010; color:#FAF7F2; }
+  .hv28:hover { background:#E4552C; color:#FFFFFF; }
+  .hv29:hover { background:#D8F24B; }
+  .hv30:hover { background:#D8F24B; }
+  .hv31 { color:#FAF7F2; }
+  .hv31:hover { color:#D8F24B; }
+  .hv32 { color:#FAF7F2; }
+  .hv32:hover { color:#D8F24B; }
+  .hv33 { color:#8C877E; }
+  .hv33:hover { color:#D8F24B; }
+  .hv34 { color:#8C877E; }
+  .hv34:hover { color:#D8F24B; }
+  .hv35 { color:#8C877E; }
+  .hv35:hover { color:#D8F24B; }
+  .hv36 { color:#8C877E; }
+  .hv36:hover { color:#D8F24B; }
+  .hv37 { color:#8C877E; }
+  .hv37:hover { color:#D8F24B; }
+</style>
+</head>
+<body>
+
+<div style="width:100%; overflow-x:hidden; background:#FAF7F2">
+
+  <header style="position:fixed; top:0; left:0; right:0; z-index:80; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:16px clamp(20px,5vw,40px); mix-blend-mode:normal">
+    <a href="#top" style="display:flex; align-items:center; gap:10px">
+      <span style="width:26px; height:26px; background:#111010; display:block"></span>
+      <span style="font-family:'Archivo Black',Helvetica,sans-serif; font-size:19px; letter-spacing:-0.02em">voicedbysonal</span>
+    </a>
+    <nav id="nav-full" style="align-items:center; gap:28px; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase">
+      <a href="#domains" class="hv1" style="padding:4px 0; transition:border-color 200ms ease">Domains</a>
+      <a href="#demos" class="hv2" style="padding:4px 0; transition:border-color 200ms ease">Demos</a>
+      <a href="#work" class="hv3" style="padding:4px 0; transition:border-color 200ms ease">Work</a>
+      <a href="#specs" class="hv4" style="padding:4px 0; transition:border-color 200ms ease">Specs</a>
+      <a href="#contact" class="hv5" style="display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:999px; white-space:nowrap; transition:background 200ms ease">Let's talk</a>
+    </nav>
+    <button type="button" id="nav-toggle" onclick="toggleMenu()" aria-label="Toggle menu" aria-expanded="false" style="align-items:center; justify-content:center; width:44px; height:44px; border-radius:999px; border:2px solid #111010; background:transparent; cursor:pointer; font-size:18px; line-height:1; color:#111010"><span id="nav-toggle-icon">☰</span></button>
+  </header>
+
+  <div id="mobile-menu" style="display:none; position:fixed; top:0; left:0; right:0; z-index:90; background:#FAF7F2; border-bottom:2px solid #111010; flex-direction:column; padding:90px clamp(20px,5vw,40px) 34px; gap:6px; font-family:'Space Mono',monospace; font-size:14px; letter-spacing:0.14em; text-transform:uppercase">
+    <a href="#domains" onclick="closeMenu()" style="padding:16px 0; border-bottom:1px solid #DCD6CB">Domains</a>
+    <a href="#demos" onclick="closeMenu()" style="padding:16px 0; border-bottom:1px solid #DCD6CB">Demos</a>
+    <a href="#work" onclick="closeMenu()" style="padding:16px 0; border-bottom:1px solid #DCD6CB">Work</a>
+    <a href="#specs" onclick="closeMenu()" style="padding:16px 0; border-bottom:1px solid #DCD6CB">Specs</a>
+    <a href="#contact" onclick="closeMenu()" style="display:inline-flex; align-items:center; justify-content:center; margin-top:14px; background:#111010; color:#FAF7F2; padding:16px 20px; border-radius:999px">Let's talk</a>
+  </div>
+
+  <section id="top" data-screen-label="Hero" style="position:relative; padding:clamp(110px,18vw,150px) clamp(20px,5vw,40px) 0; max-width:1600px; margin:0 auto">
+    <div style="position:absolute; top:clamp(90px,16vw,190px); right:clamp(20px,6vw,60px); width:clamp(70px,14vw,150px); height:clamp(70px,14vw,150px); border:2px solid #111010; transform:rotate(14deg); opacity:0.35"></div>
+    <div style="position:absolute; top:clamp(60px,11vw,120px); right:clamp(60px,15vw,150px); width:clamp(70px,14vw,150px); height:clamp(70px,14vw,150px); border:2px solid #E4552C; transform:rotate(-8deg); opacity:0.5"></div>
+
+    <div style="display:flex; align-items:center; gap:14px; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#6F6A62; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+      <span style="width:36px; height:2px; background:#E4552C; display:block"></span>
+      Freelance Voice &amp; Dubbing Artist — Madurai, India
+    </div>
+
+    <h1 style="margin:26px 0 0; font-family:'Archivo Black',Helvetica,sans-serif; font-weight:400; font-size:clamp(52px,8.4vw,148px); line-height:0.86; letter-spacing:-0.045em; text-wrap:balance; max-width:15ch; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both; animation-delay:70ms">
+      One voice.
+      <span style="display:block">
+        <span style="text-decoration:line-through; text-decoration-thickness:0.07em; color:#B4AEA4">ordinary</span>
+        <span style="position:relative; display:inline-block; padding:0 0.08em">
+          <span style="position:absolute; left:0; right:0; bottom:0.1em; height:0.42em; background:#D8F24B; z-index:0"></span>
+          <span style="position:relative; z-index:1">endless</span>
+        </span>
+      </span>
+      <span style="display:block">range.</span>
+    </h1>
+
+    <div style="display:flex; flex-wrap:wrap; gap:60px; align-items:flex-end; margin-top:56px">
+      <div style="flex:1 1 460px; min-width:300px; display:flex; flex-direction:column; gap:34px; padding-bottom:20px; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both; animation-delay:140ms">
+        <p style="margin:0; font-size:20px; line-height:1.5; max-width:52ch; color:#3A3733">
+          A confident, versatile voice for commercials, brand campaigns, narration, IVR, OTT dubbing and character work — in <strong style="font-weight:700">Indian English, Hindi and Sindhi</strong>, delivered with studio clarity and fast turnarounds.
+        </p>
+        <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap">
+          <a href="#demos" class="hv6" style="display:inline-flex; align-items:center; gap:14px; padding:20px 30px; border-radius:999px; font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.16em; text-transform:uppercase; transition:background 200ms ease">
+            <span style="width:9px; height:9px; background:#D8F24B; border-radius:999px; display:block"></span>
+            Hear the reel
+          </a>
+          <a href="#contact" class="hv7" style="display:inline-flex; align-items:center; gap:10px; padding:20px 4px; font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.16em; text-transform:uppercase; transition:border-color 200ms ease">Book a slot →</a>
+        </div>
+        <div style="display:flex; gap:40px; padding-top:8px; border-top:1px solid #DCD6CB">
+          <div style="display:flex; flex-direction:column; gap:2px; padding-top:16px">
+            <span style="font-family:'Archivo Black',sans-serif; font-size:34px; letter-spacing:-0.03em">3</span>
+            <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">Languages</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:2px; padding-top:16px">
+            <span style="font-family:'Archivo Black',sans-serif; font-size:34px; letter-spacing:-0.03em">24h</span>
+            <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">Rush delivery</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:2px; padding-top:16px">
+            <span style="font-family:'Archivo Black',sans-serif; font-size:34px; letter-spacing:-0.03em">24-bit</span>
+            <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">WAV masters</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="position:relative; flex:1 1 300px; min-width:260px; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both; animation-delay:220ms">
+        <div style="position:absolute; inset:18px -18px -18px 18px; background:#D8F24B"></div>
+        <img src="https://imgproxy.gamma.app/resize/quality:80/resizing_type:fit/width:2000/https://cdn.gamma.app/wgazdhl81cgagf7/d033833af41e477385ddc96ebfae8c7f/original/WhatsApp-Image-2026-07-19-at-11.51.15-PM.jpeg" alt="Sonal Khanna" style="position:relative; display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 30%; background:#E7E2D8; filter:grayscale(1) contrast(1.06)" />
+        <div style="position:absolute; left:-26px; bottom:34px; background:#111010; color:#FAF7F2; padding:14px 18px; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; transform:rotate(-3deg)">Sonal Khanna</div>
+      </div>
+    </div>
+  </section>
+
+  <div style="margin-top:90px; padding:22px 0; border-top:2px solid #111010; border-bottom:2px solid #111010; overflow:hidden; background:#FAF7F2">
+    <div style="display:flex; width:max-content; animation:sq-marquee 32s linear infinite">
+      <div style="display:flex; align-items:center; gap:44px; padding-right:44px; font-family:'Archivo Black',sans-serif; font-size:30px; letter-spacing:-0.02em; text-transform:uppercase; white-space:nowrap">
+        <span>Commercials</span><span style="color:#E4552C">◆</span>
+        <span>OTT Dubbing</span><span style="color:#E4552C">◆</span>
+        <span>Narration</span><span style="color:#E4552C">◆</span>
+        <span>IVR &amp; Corporate</span><span style="color:#E4552C">◆</span>
+        <span>AI Voice Agents</span><span style="color:#E4552C">◆</span>
+        <span>Character Work</span><span style="color:#E4552C">◆</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:44px; padding-right:44px; font-family:'Archivo Black',sans-serif; font-size:30px; letter-spacing:-0.02em; text-transform:uppercase; white-space:nowrap">
+        <span>Commercials</span><span style="color:#E4552C">◆</span>
+        <span>OTT Dubbing</span><span style="color:#E4552C">◆</span>
+        <span>Narration</span><span style="color:#E4552C">◆</span>
+        <span>IVR &amp; Corporate</span><span style="color:#E4552C">◆</span>
+        <span>AI Voice Agents</span><span style="color:#E4552C">◆</span>
+        <span>Character Work</span><span style="color:#E4552C">◆</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="domains" data-screen-label="Domains" style="position:relative; padding:120px clamp(20px,5vw,40px); max-width:1600px; margin:0 auto">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap">
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:20ch">
+        <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#6F6A62">What I voice</span>
+        <h2 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(38px,5vw,80px); line-height:0.9; letter-spacing:-0.04em">Six domains, one <span style="color:#E4552C">instrument</span>.</h2>
+      </div>
+      <p style="margin:0 0 10px; max-width:38ch; font-size:17px; line-height:1.6; color:#3A3733">Every read is built around the brief: energy for ads, restraint for narration, precision for lip-sync. Same voice, tuned to the room.</p>
+    </div>
+
+    <div id="domains-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:1px; margin-top:64px; background:#DCD6CB; border:1px solid #DCD6CB">
+      
+        <article class="hv8" style="display:flex; flex-direction:column; gap:14px; padding:40px 34px 46px; min-height:300px; transition:background 300ms ease, color 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+          <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.16em; color:#E4552C">01</span>
+          <h3 style="margin:6px 0 0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:26px; line-height:1.05; letter-spacing:-0.025em">Commercials & brand voicing</h3>
+          <p style="margin:0; font-size:15px; line-height:1.6; opacity:0.78">High-energy, persuasive reads for TV, radio, OTT and social. For brands that want clarity, impact and sophistication.</p>
+          <span style="margin-top:auto; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; opacity:0.55">Revisions tuned to brand tone</span>
+        </article>
+      
+        <article class="hv9" style="display:flex; flex-direction:column; gap:14px; padding:40px 34px 46px; min-height:300px; transition:background 300ms ease, color 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+          <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.16em; color:#E4552C">02</span>
+          <h3 style="margin:6px 0 0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:26px; line-height:1.05; letter-spacing:-0.025em">Dubbing & localization</h3>
+          <p style="margin:0; font-size:15px; line-height:1.6; opacity:0.78">Accurate lip-sync and emotion-forward localization for OTT, web series, shorts and features in English and Hindi.</p>
+          <span style="margin-top:auto; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; opacity:0.55">EN / HI / Sindhi</span>
+        </article>
+      
+        <article class="hv10" style="display:flex; flex-direction:column; gap:14px; padding:40px 34px 46px; min-height:300px; transition:background 300ms ease, color 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+          <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.16em; color:#E4552C">03</span>
+          <h3 style="margin:6px 0 0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:26px; line-height:1.05; letter-spacing:-0.025em">AI & voice agents</h3>
+          <p style="margin:0; font-size:15px; line-height:1.6; opacity:0.78">Neutral, friendly, endlessly repeatable voices for assistants, chatbots and conversational agents.</p>
+          <span style="margin-top:auto; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; opacity:0.55">Prompt-set recording</span>
+        </article>
+      
+        <article class="hv11" style="display:flex; flex-direction:column; gap:14px; padding:40px 34px 46px; min-height:300px; transition:background 300ms ease, color 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+          <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.16em; color:#E4552C">04</span>
+          <h3 style="margin:6px 0 0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:26px; line-height:1.05; letter-spacing:-0.025em">Narration & audiobooks</h3>
+          <p style="margin:0; font-size:15px; line-height:1.6; opacity:0.78">Narrative performances with warmth, nuance and vivid imagery — consistent tone across long-form runs.</p>
+          <span style="margin-top:auto; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; opacity:0.55">Long-form consistency</span>
+        </article>
+      
+        <article class="hv12" style="display:flex; flex-direction:column; gap:14px; padding:40px 34px 46px; min-height:300px; transition:background 300ms ease, color 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+          <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.16em; color:#E4552C">05</span>
+          <h3 style="margin:6px 0 0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:26px; line-height:1.05; letter-spacing:-0.025em">IVR & corporate messaging</h3>
+          <p style="margin:0; font-size:15px; line-height:1.6; opacity:0.78">Professional tone and seamless articulation for IVR trees, voicemail and phone systems.</p>
+          <span style="margin-top:auto; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; opacity:0.55">Prompt lists at scale</span>
+        </article>
+      
+        <article class="hv13" style="display:flex; flex-direction:column; gap:14px; padding:40px 34px 46px; min-height:300px; transition:background 300ms ease, color 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+          <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.16em; color:#E4552C">06</span>
+          <h3 style="margin:6px 0 0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:26px; line-height:1.05; letter-spacing:-0.025em">Films, videos & documentaries</h3>
+          <p style="margin:0; font-size:15px; line-height:1.6; opacity:0.78">Explainers and corporate films delivered with clarity, authority and consistency across episodes.</p>
+          <span style="margin-top:auto; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; opacity:0.55">Series-safe delivery</span>
+        </article>
+      
+    </div>
+  </section>
+
+  <section data-screen-label="Why hire me" style="background:#111010; color:#FAF7F2; padding:120px clamp(20px,5vw,40px)">
+    <div style="max-width:1600px; margin:0 auto; display:flex; flex-wrap:wrap; gap:70px; align-items:center">
+      <div style="position:relative; flex:1 1 320px; min-width:280px">
+        <img src="https://imgproxy.gamma.app/resize/quality:80/resizing_type:fit/width:2000/https://cdn.gamma.app/wgazdhl81cgagf7/cfc1062a5a1743cea961bb8bd62e7fad/original/image.jpeg" alt="Recording session" style="display:block; width:100%; aspect-ratio:3/4; object-fit:cover; background:#232120; filter:grayscale(1) contrast(1.1)" />
+        <div style="position:absolute; right:-22px; top:-22px; width:96px; height:96px; border-radius:999px; background:#D8F24B; color:#111010; display:flex; align-items:center; justify-content:center; text-align:center; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; line-height:1.4; animation:sq-spin 18s linear infinite">Studio<br />ready</div>
+      </div>
+      <div style="flex:2 1 480px; min-width:320px; display:flex; flex-direction:column; gap:40px">
+        <h2 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(36px,4.6vw,72px); line-height:0.92; letter-spacing:-0.04em">Why brands keep <span style="position:relative; display:inline-block"><span style="position:absolute; left:-2px; right:-2px; bottom:0.12em; height:0.36em; background:#E4552C"></span><span style="position:relative">coming back</span></span></h2>
+        <div id="reasons-list" style="display:flex; flex-direction:column">
+          
+            <div style="display:grid; grid-template-columns:64px minmax(0,1fr); gap:20px; padding:28px 0; border-top:1px solid #2E2C29; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+              <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.16em; color:#D8F24B; padding-top:6px">01</span>
+              <div style="display:flex; flex-direction:column; gap:8px">
+                <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:24px; letter-spacing:-0.02em">Studio-ready deliverables</h3>
+                <p style="margin:0; font-size:16px; line-height:1.6; color:#A9A49B; max-width:52ch">24-bit WAV, high-quality MP3, stems and vocal edits — delivered through secure file links.</p>
+              </div>
+            </div>
+          
+            <div style="display:grid; grid-template-columns:64px minmax(0,1fr); gap:20px; padding:28px 0; border-top:1px solid #2E2C29; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+              <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.16em; color:#D8F24B; padding-top:6px">02</span>
+              <div style="display:flex; flex-direction:column; gap:8px">
+                <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:24px; letter-spacing:-0.02em">Fast turnaround</h3>
+                <p style="margin:0; font-size:16px; line-height:1.6; color:#A9A49B; max-width:52ch">Same-day or 24–48 hour delivery options for rush jobs, with priority revision passes.</p>
+              </div>
+            </div>
+          
+            <div style="display:grid; grid-template-columns:64px minmax(0,1fr); gap:20px; padding:28px 0; border-top:1px solid #2E2C29; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+              <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.16em; color:#D8F24B; padding-top:6px">03</span>
+              <div style="display:flex; flex-direction:column; gap:8px">
+                <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:24px; letter-spacing:-0.02em">Adaptive performance</h3>
+                <p style="margin:0; font-size:16px; line-height:1.6; color:#A9A49B; max-width:52ch">Brand voice matching across authoritative, friendly, conversational and dramatic styles.</p>
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demos" data-screen-label="Demo reels" style="padding:120px clamp(20px,5vw,40px); max-width:1600px; margin:0 auto">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap; margin-bottom:56px">
+      <div style="display:flex; flex-direction:column; gap:18px">
+        <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#6F6A62">Demo reel library</span>
+        <h2 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(38px,5vw,80px); line-height:0.9; letter-spacing:-0.04em; max-width:18ch">Press play. Pick your tone.</h2>
+      </div>
+      <a href="https://onedrive.live.com/?cid=65dba510307f2d75&amp;id=65DBA510307F2D75%21sebe3e615a1054ac5b1a1e00e84f1a740&amp;e=1PNNf5" target="_blank" rel="noopener" class="hv14" style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; padding-bottom:6px; transition:border-color 200ms ease">Full library +</a>
+    </div>
+
+    <div id="reels-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:24px">
+      
+        <a href="https://1drv.ms/u/c/65dba510307f2d75/IQBrT2Jhy_Q1RoGIF58UVBLFASBJZSW6gb1ry95lIATg0L8?e=BKW8Js" target="_blank" rel="noopener" class="hv15" style="display:flex; flex-direction:column; gap:26px; padding:30px 30px 26px; border:2px solid #111010; transition:background 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px">
+            <div style="display:flex; flex-direction:column; gap:6px">
+              <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#6F6A62">English</span>
+              <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:28px; letter-spacing:-0.03em">Drama</h3>
+            </div>
+            <span style="flex:none; width:52px; height:52px; border-radius:999px; background:#111010; color:#FAF7F2; display:flex; align-items:center; justify-content:center; font-size:15px">▶</span>
+          </div>
+          <div style="display:flex; align-items:flex-end; gap:3px; height:52px">
+            
+              <span style="flex:1; background:#111010; height:70%; transform-origin:bottom; animation:sq-bar 1.61s ease-in-out 0.58s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:92%; transform-origin:bottom; animation:sq-bar 1.89s ease-in-out 0.81s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:40%; transform-origin:bottom; animation:sq-bar 1.23s ease-in-out 0.27s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:23%; transform-origin:bottom; animation:sq-bar 1.01s ease-in-out 0.09s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:34%; transform-origin:bottom; animation:sq-bar 1.15s ease-in-out 0.21s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:79%; transform-origin:bottom; animation:sq-bar 1.74s ease-in-out 0.68s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:31%; transform-origin:bottom; animation:sq-bar 1.11s ease-in-out 0.18s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:42%; transform-origin:bottom; animation:sq-bar 1.26s ease-in-out 0.29s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:83%; transform-origin:bottom; animation:sq-bar 1.78s ease-in-out 0.72s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:43%; transform-origin:bottom; animation:sq-bar 1.27s ease-in-out 0.30s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:67%; transform-origin:bottom; animation:sq-bar 1.58s ease-in-out 0.56s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:86%; transform-origin:bottom; animation:sq-bar 1.83s ease-in-out 0.76s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:96%; transform-origin:bottom; animation:sq-bar 1.95s ease-in-out 0.86s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:59%; transform-origin:bottom; animation:sq-bar 1.47s ease-in-out 0.47s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:40%; transform-origin:bottom; animation:sq-bar 1.23s ease-in-out 0.27s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:53%; transform-origin:bottom; animation:sq-bar 1.40s ease-in-out 0.41s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:52%; transform-origin:bottom; animation:sq-bar 1.39s ease-in-out 0.40s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:64%; transform-origin:bottom; animation:sq-bar 1.54s ease-in-out 0.53s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:36%; transform-origin:bottom; animation:sq-bar 1.18s ease-in-out 0.23s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:84%; transform-origin:bottom; animation:sq-bar 1.79s ease-in-out 0.73s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:24%; transform-origin:bottom; animation:sq-bar 1.03s ease-in-out 0.11s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:81%; transform-origin:bottom; animation:sq-bar 1.76s ease-in-out 0.70s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:17%; transform-origin:bottom; animation:sq-bar 0.94s ease-in-out 0.04s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:41%; transform-origin:bottom; animation:sq-bar 1.25s ease-in-out 0.28s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:52%; transform-origin:bottom; animation:sq-bar 1.38s ease-in-out 0.40s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:61%; transform-origin:bottom; animation:sq-bar 1.50s ease-in-out 0.49s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:65%; transform-origin:bottom; animation:sq-bar 1.55s ease-in-out 0.54s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:70%; transform-origin:bottom; animation:sq-bar 1.62s ease-in-out 0.59s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:77%; transform-origin:bottom; animation:sq-bar 1.71s ease-in-out 0.66s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:46%; transform-origin:bottom; animation:sq-bar 1.31s ease-in-out 0.33s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:86%; transform-origin:bottom; animation:sq-bar 1.82s ease-in-out 0.75s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:17%; transform-origin:bottom; animation:sq-bar 0.94s ease-in-out 0.03s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:19%; transform-origin:bottom; animation:sq-bar 0.97s ease-in-out 0.06s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:49%; transform-origin:bottom; animation:sq-bar 1.35s ease-in-out 0.37s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:89%; transform-origin:bottom; animation:sq-bar 1.85s ease-in-out 0.78s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:21%; transform-origin:bottom; animation:sq-bar 0.99s ease-in-out 0.08s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:81%; transform-origin:bottom; animation:sq-bar 1.76s ease-in-out 0.70s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:69%; transform-origin:bottom; animation:sq-bar 1.60s ease-in-out 0.57s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:87%; transform-origin:bottom; animation:sq-bar 1.84s ease-in-out 0.77s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:46%; transform-origin:bottom; animation:sq-bar 1.31s ease-in-out 0.34s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:80%; transform-origin:bottom; animation:sq-bar 1.74s ease-in-out 0.69s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:82%; transform-origin:bottom; animation:sq-bar 1.77s ease-in-out 0.71s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:66%; transform-origin:bottom; animation:sq-bar 1.56s ease-in-out 0.54s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:72%; transform-origin:bottom; animation:sq-bar 1.64s ease-in-out 0.60s infinite"></span>
+            
+          </div>
+          <div style="display:flex; justify-content:space-between; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">
+            <span>Emotive · character</span>
+            <span>Listen</span>
+          </div>
+        </a>
+      
+        <a href="https://1drv.ms/u/c/65dba510307f2d75/IQAYr9jNPhovRY06vyUqb2UiAfjYIEZ4DqfMHj0dvTxdJyU?e=skmKaX" target="_blank" rel="noopener" class="hv16" style="display:flex; flex-direction:column; gap:26px; padding:30px 30px 26px; border:2px solid #111010; transition:background 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px">
+            <div style="display:flex; flex-direction:column; gap:6px">
+              <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#6F6A62">Hindi</span>
+              <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:28px; letter-spacing:-0.03em">Drama</h3>
+            </div>
+            <span style="flex:none; width:52px; height:52px; border-radius:999px; background:#111010; color:#FAF7F2; display:flex; align-items:center; justify-content:center; font-size:15px">▶</span>
+          </div>
+          <div style="display:flex; align-items:flex-end; gap:3px; height:52px">
+            
+              <span style="flex:1; background:#111010; height:46%; transform-origin:bottom; animation:sq-bar 1.30s ease-in-out 0.33s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:96%; transform-origin:bottom; animation:sq-bar 1.95s ease-in-out 0.86s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:67%; transform-origin:bottom; animation:sq-bar 1.58s ease-in-out 0.56s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:98%; transform-origin:bottom; animation:sq-bar 1.97s ease-in-out 0.88s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:36%; transform-origin:bottom; animation:sq-bar 1.19s ease-in-out 0.23s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:91%; transform-origin:bottom; animation:sq-bar 1.89s ease-in-out 0.81s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:76%; transform-origin:bottom; animation:sq-bar 1.69s ease-in-out 0.65s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:87%; transform-origin:bottom; animation:sq-bar 1.83s ease-in-out 0.76s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:36%; transform-origin:bottom; animation:sq-bar 1.19s ease-in-out 0.23s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:15%; transform-origin:bottom; animation:sq-bar 0.92s ease-in-out 0.01s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:25%; transform-origin:bottom; animation:sq-bar 1.04s ease-in-out 0.11s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:24%; transform-origin:bottom; animation:sq-bar 1.03s ease-in-out 0.11s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:38%; transform-origin:bottom; animation:sq-bar 1.21s ease-in-out 0.25s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:58%; transform-origin:bottom; animation:sq-bar 1.46s ease-in-out 0.46s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:91%; transform-origin:bottom; animation:sq-bar 1.88s ease-in-out 0.81s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:94%; transform-origin:bottom; animation:sq-bar 1.93s ease-in-out 0.84s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:50%; transform-origin:bottom; animation:sq-bar 1.36s ease-in-out 0.38s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:14%; transform-origin:bottom; animation:sq-bar 0.90s ease-in-out 0.00s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:48%; transform-origin:bottom; animation:sq-bar 1.33s ease-in-out 0.35s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:38%; transform-origin:bottom; animation:sq-bar 1.20s ease-in-out 0.25s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:87%; transform-origin:bottom; animation:sq-bar 1.84s ease-in-out 0.77s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:20%; transform-origin:bottom; animation:sq-bar 0.97s ease-in-out 0.06s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:56%; transform-origin:bottom; animation:sq-bar 1.44s ease-in-out 0.44s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:89%; transform-origin:bottom; animation:sq-bar 1.86s ease-in-out 0.78s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:47%; transform-origin:bottom; animation:sq-bar 1.32s ease-in-out 0.34s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:55%; transform-origin:bottom; animation:sq-bar 1.42s ease-in-out 0.43s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:54%; transform-origin:bottom; animation:sq-bar 1.42s ease-in-out 0.42s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:78%; transform-origin:bottom; animation:sq-bar 1.72s ease-in-out 0.67s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:70%; transform-origin:bottom; animation:sq-bar 1.62s ease-in-out 0.59s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:20%; transform-origin:bottom; animation:sq-bar 0.97s ease-in-out 0.06s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:64%; transform-origin:bottom; animation:sq-bar 1.54s ease-in-out 0.52s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:52%; transform-origin:bottom; animation:sq-bar 1.39s ease-in-out 0.40s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:21%; transform-origin:bottom; animation:sq-bar 0.98s ease-in-out 0.07s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:40%; transform-origin:bottom; animation:sq-bar 1.24s ease-in-out 0.28s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:36%; transform-origin:bottom; animation:sq-bar 1.19s ease-in-out 0.23s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:93%; transform-origin:bottom; animation:sq-bar 1.91s ease-in-out 0.83s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:43%; transform-origin:bottom; animation:sq-bar 1.26s ease-in-out 0.30s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:58%; transform-origin:bottom; animation:sq-bar 1.47s ease-in-out 0.47s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:15%; transform-origin:bottom; animation:sq-bar 0.91s ease-in-out 0.01s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:21%; transform-origin:bottom; animation:sq-bar 0.99s ease-in-out 0.07s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:68%; transform-origin:bottom; animation:sq-bar 1.60s ease-in-out 0.57s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:79%; transform-origin:bottom; animation:sq-bar 1.74s ease-in-out 0.68s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:97%; transform-origin:bottom; animation:sq-bar 1.96s ease-in-out 0.86s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:16%; transform-origin:bottom; animation:sq-bar 0.93s ease-in-out 0.02s infinite"></span>
+            
+          </div>
+          <div style="display:flex; justify-content:space-between; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">
+            <span>Emotive · lip-sync</span>
+            <span>Listen</span>
+          </div>
+        </a>
+      
+        <a href="https://onedrive.live.com/?cid=65dba510307f2d75&id=65DBA510307F2D75%21sebe3e615a1054ac5b1a1e00e84f1a740&e=1PNNf5" target="_blank" rel="noopener" class="hv17" style="display:flex; flex-direction:column; gap:26px; padding:30px 30px 26px; border:2px solid #111010; transition:background 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px">
+            <div style="display:flex; flex-direction:column; gap:6px">
+              <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#6F6A62">English / Hindi</span>
+              <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:28px; letter-spacing:-0.03em">Commercial</h3>
+            </div>
+            <span style="flex:none; width:52px; height:52px; border-radius:999px; background:#111010; color:#FAF7F2; display:flex; align-items:center; justify-content:center; font-size:15px">▶</span>
+          </div>
+          <div style="display:flex; align-items:flex-end; gap:3px; height:52px">
+            
+              <span style="flex:1; background:#111010; height:42%; transform-origin:bottom; animation:sq-bar 1.26s ease-in-out 0.29s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:15%; transform-origin:bottom; animation:sq-bar 0.91s ease-in-out 0.01s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:75%; transform-origin:bottom; animation:sq-bar 1.68s ease-in-out 0.64s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:26%; transform-origin:bottom; animation:sq-bar 1.05s ease-in-out 0.12s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:97%; transform-origin:bottom; animation:sq-bar 1.97s ease-in-out 0.87s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:50%; transform-origin:bottom; animation:sq-bar 1.36s ease-in-out 0.38s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:50%; transform-origin:bottom; animation:sq-bar 1.36s ease-in-out 0.37s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:60%; transform-origin:bottom; animation:sq-bar 1.49s ease-in-out 0.48s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:60%; transform-origin:bottom; animation:sq-bar 1.49s ease-in-out 0.48s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:64%; transform-origin:bottom; animation:sq-bar 1.54s ease-in-out 0.52s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:25%; transform-origin:bottom; animation:sq-bar 1.04s ease-in-out 0.12s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:56%; transform-origin:bottom; animation:sq-bar 1.44s ease-in-out 0.44s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:19%; transform-origin:bottom; animation:sq-bar 0.96s ease-in-out 0.05s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:28%; transform-origin:bottom; animation:sq-bar 1.08s ease-in-out 0.15s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:73%; transform-origin:bottom; animation:sq-bar 1.66s ease-in-out 0.62s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:35%; transform-origin:bottom; animation:sq-bar 1.17s ease-in-out 0.22s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:19%; transform-origin:bottom; animation:sq-bar 0.96s ease-in-out 0.05s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:62%; transform-origin:bottom; animation:sq-bar 1.51s ease-in-out 0.50s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:63%; transform-origin:bottom; animation:sq-bar 1.53s ease-in-out 0.51s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:33%; transform-origin:bottom; animation:sq-bar 1.15s ease-in-out 0.20s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:57%; transform-origin:bottom; animation:sq-bar 1.45s ease-in-out 0.45s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:53%; transform-origin:bottom; animation:sq-bar 1.40s ease-in-out 0.41s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:21%; transform-origin:bottom; animation:sq-bar 1.00s ease-in-out 0.08s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:95%; transform-origin:bottom; animation:sq-bar 1.94s ease-in-out 0.85s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:40%; transform-origin:bottom; animation:sq-bar 1.23s ease-in-out 0.27s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:19%; transform-origin:bottom; animation:sq-bar 0.96s ease-in-out 0.05s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:40%; transform-origin:bottom; animation:sq-bar 1.23s ease-in-out 0.27s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:60%; transform-origin:bottom; animation:sq-bar 1.49s ease-in-out 0.48s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:61%; transform-origin:bottom; animation:sq-bar 1.51s ease-in-out 0.50s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:99%; transform-origin:bottom; animation:sq-bar 1.99s ease-in-out 0.89s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:64%; transform-origin:bottom; animation:sq-bar 1.53s ease-in-out 0.52s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:99%; transform-origin:bottom; animation:sq-bar 1.99s ease-in-out 0.89s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:51%; transform-origin:bottom; animation:sq-bar 1.37s ease-in-out 0.39s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:86%; transform-origin:bottom; animation:sq-bar 1.82s ease-in-out 0.75s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:81%; transform-origin:bottom; animation:sq-bar 1.76s ease-in-out 0.71s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:17%; transform-origin:bottom; animation:sq-bar 0.93s ease-in-out 0.03s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:77%; transform-origin:bottom; animation:sq-bar 1.71s ease-in-out 0.66s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:45%; transform-origin:bottom; animation:sq-bar 1.29s ease-in-out 0.32s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:32%; transform-origin:bottom; animation:sq-bar 1.13s ease-in-out 0.19s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:73%; transform-origin:bottom; animation:sq-bar 1.65s ease-in-out 0.61s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:24%; transform-origin:bottom; animation:sq-bar 1.03s ease-in-out 0.11s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:48%; transform-origin:bottom; animation:sq-bar 1.33s ease-in-out 0.35s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:23%; transform-origin:bottom; animation:sq-bar 1.01s ease-in-out 0.09s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:56%; transform-origin:bottom; animation:sq-bar 1.44s ease-in-out 0.44s infinite"></span>
+            
+          </div>
+          <div style="display:flex; justify-content:space-between; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">
+            <span>Bright · persuasive</span>
+            <span>Full library</span>
+          </div>
+        </a>
+      
+        <a href="https://onedrive.live.com/?cid=65dba510307f2d75&id=65DBA510307F2D75%21sebe3e615a1054ac5b1a1e00e84f1a740&e=1PNNf5" target="_blank" rel="noopener" class="hv18" style="display:flex; flex-direction:column; gap:26px; padding:30px 30px 26px; border:2px solid #111010; transition:background 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px">
+            <div style="display:flex; flex-direction:column; gap:6px">
+              <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#6F6A62">Neutral</span>
+              <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:28px; letter-spacing:-0.03em">Corporate & IVR</h3>
+            </div>
+            <span style="flex:none; width:52px; height:52px; border-radius:999px; background:#111010; color:#FAF7F2; display:flex; align-items:center; justify-content:center; font-size:15px">▶</span>
+          </div>
+          <div style="display:flex; align-items:flex-end; gap:3px; height:52px">
+            
+              <span style="flex:1; background:#111010; height:38%; transform-origin:bottom; animation:sq-bar 1.21s ease-in-out 0.25s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:20%; transform-origin:bottom; animation:sq-bar 0.98s ease-in-out 0.07s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:83%; transform-origin:bottom; animation:sq-bar 1.78s ease-in-out 0.72s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:39%; transform-origin:bottom; animation:sq-bar 1.23s ease-in-out 0.27s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:73%; transform-origin:bottom; animation:sq-bar 1.65s ease-in-out 0.61s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:94%; transform-origin:bottom; animation:sq-bar 1.93s ease-in-out 0.84s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:24%; transform-origin:bottom; animation:sq-bar 1.02s ease-in-out 0.10s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:34%; transform-origin:bottom; animation:sq-bar 1.15s ease-in-out 0.21s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:84%; transform-origin:bottom; animation:sq-bar 1.80s ease-in-out 0.73s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:27%; transform-origin:bottom; animation:sq-bar 1.07s ease-in-out 0.14s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:26%; transform-origin:bottom; animation:sq-bar 1.05s ease-in-out 0.12s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:88%; transform-origin:bottom; animation:sq-bar 1.85s ease-in-out 0.78s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:85%; transform-origin:bottom; animation:sq-bar 1.81s ease-in-out 0.74s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:84%; transform-origin:bottom; animation:sq-bar 1.80s ease-in-out 0.74s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:56%; transform-origin:bottom; animation:sq-bar 1.44s ease-in-out 0.44s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:61%; transform-origin:bottom; animation:sq-bar 1.51s ease-in-out 0.50s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:74%; transform-origin:bottom; animation:sq-bar 1.66s ease-in-out 0.62s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:24%; transform-origin:bottom; animation:sq-bar 1.02s ease-in-out 0.10s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:78%; transform-origin:bottom; animation:sq-bar 1.72s ease-in-out 0.67s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:29%; transform-origin:bottom; animation:sq-bar 1.09s ease-in-out 0.16s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:27%; transform-origin:bottom; animation:sq-bar 1.07s ease-in-out 0.14s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:86%; transform-origin:bottom; animation:sq-bar 1.82s ease-in-out 0.75s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:73%; transform-origin:bottom; animation:sq-bar 1.65s ease-in-out 0.62s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:16%; transform-origin:bottom; animation:sq-bar 0.92s ease-in-out 0.02s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:33%; transform-origin:bottom; animation:sq-bar 1.14s ease-in-out 0.20s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:69%; transform-origin:bottom; animation:sq-bar 1.60s ease-in-out 0.57s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:26%; transform-origin:bottom; animation:sq-bar 1.05s ease-in-out 0.12s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:42%; transform-origin:bottom; animation:sq-bar 1.26s ease-in-out 0.29s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:52%; transform-origin:bottom; animation:sq-bar 1.39s ease-in-out 0.40s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:93%; transform-origin:bottom; animation:sq-bar 1.91s ease-in-out 0.83s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:63%; transform-origin:bottom; animation:sq-bar 1.53s ease-in-out 0.51s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:60%; transform-origin:bottom; animation:sq-bar 1.49s ease-in-out 0.48s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:81%; transform-origin:bottom; animation:sq-bar 1.76s ease-in-out 0.70s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:46%; transform-origin:bottom; animation:sq-bar 1.30s ease-in-out 0.33s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:41%; transform-origin:bottom; animation:sq-bar 1.24s ease-in-out 0.28s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:26%; transform-origin:bottom; animation:sq-bar 1.05s ease-in-out 0.13s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:26%; transform-origin:bottom; animation:sq-bar 1.05s ease-in-out 0.12s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:31%; transform-origin:bottom; animation:sq-bar 1.12s ease-in-out 0.18s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:50%; transform-origin:bottom; animation:sq-bar 1.36s ease-in-out 0.37s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:39%; transform-origin:bottom; animation:sq-bar 1.22s ease-in-out 0.26s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:66%; transform-origin:bottom; animation:sq-bar 1.57s ease-in-out 0.55s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:16%; transform-origin:bottom; animation:sq-bar 0.92s ease-in-out 0.02s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:35%; transform-origin:bottom; animation:sq-bar 1.17s ease-in-out 0.22s infinite"></span>
+            
+              <span style="flex:1; background:#111010; height:97%; transform-origin:bottom; animation:sq-bar 1.96s ease-in-out 0.87s infinite"></span>
+            
+          </div>
+          <div style="display:flex; justify-content:space-between; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">
+            <span>Calm · articulate</span>
+            <span>Full library</span>
+          </div>
+        </a>
+      
+    </div>
+  </section>
+
+  <section id="work" data-screen-label="Featured work" style="padding:0 0 120px">
+    <div style="max-width:1600px; margin:0 auto; padding:0 clamp(20px,5vw,40px); display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap; margin-bottom:48px">
+      <h2 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(38px,5vw,80px); line-height:0.9; letter-spacing:-0.04em; max-width:20ch">Featured <span style="color:#E4552C">projects</span></h2>
+      <div style="display:flex; align-items:center; gap:12px">
+        <button type="button" onclick="scrollRail(-1)" aria-label="Previous projects" class="hv19" style="width:56px; height:56px; border-radius:999px; border:2px solid #111010; cursor:pointer; font-size:16px; transition:background 200ms ease">←</button>
+        <button type="button" onclick="scrollRail(1)" aria-label="Next projects" class="hv20" style="width:56px; height:56px; border-radius:999px; border:2px solid #111010; cursor:pointer; font-size:16px; transition:background 200ms ease">→</button>
+      </div>
+    </div>
+    <div id="rail" style="display:flex; gap:24px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px clamp(20px,5vw,40px) 30px; scrollbar-width:none">
+      
+        <a href="https://www.youtube.com/watch?v=rMqmBnMPCEk" target="_blank" rel="noopener" class="hv21" style="flex:none; width:min(560px,84vw); scroll-snap-align:start; display:flex; flex-direction:column; gap:18px; transition:transform 400ms cubic-bezier(.2,.8,.2,1)">
+          <div style="position:relative; width:100%; aspect-ratio:16/10; overflow:hidden; background:#E7E2D8">
+            <img src="https://cdn.gamma.app/wgazdhl81cgagf7/f777b89ea165412da1acfe3b78c0c72c/original/hq2.jpg" alt="SVĀDISTA" loading="lazy" class="hv22" style="display:block; width:100%; height:100%; object-fit:cover; transition:transform 700ms cubic-bezier(.2,.8,.2,1), filter 500ms ease" />
+            <span style="position:absolute; left:18px; top:18px; background:#111010; color:#FAF7F2; padding:8px 14px; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase">Food brand · YouTube</span>
+            <span style="position:absolute; right:18px; bottom:18px; width:62px; height:62px; border-radius:999px; background:#D8F24B; color:#111010; display:flex; align-items:center; justify-content:center; font-size:16px">▶</span>
+          </div>
+          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding-bottom:14px; border-bottom:1px solid #DCD6CB">
+            <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:26px; letter-spacing:-0.03em">SVĀDISTA</h3>
+            <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62; white-space:nowrap">Voice + narration</span>
+          </div>
+        </a>
+      
+        <a href="https://1drv.ms/v/c/65dba510307f2d75/IQB0CLNBg4FwQphlXH9zhxstAaIaqn5XLj8PmwAdAO4H5bk?e=dyh4a0" target="_blank" rel="noopener" class="hv23" style="flex:none; width:min(560px,84vw); scroll-snap-align:start; display:flex; flex-direction:column; gap:18px; transition:transform 400ms cubic-bezier(.2,.8,.2,1)">
+          <div style="position:relative; width:100%; aspect-ratio:16/10; overflow:hidden; background:#E7E2D8">
+            <img src="https://imgproxy.gamma.app/resize/quality:80/resizing_type:fit/width:2000/https://cdn.gamma.app/wgazdhl81cgagf7/cfc1062a5a1743cea961bb8bd62e7fad/original/image.jpeg" alt="Featured session" loading="lazy" class="hv24" style="display:block; width:100%; height:100%; object-fit:cover; transition:transform 700ms cubic-bezier(.2,.8,.2,1), filter 500ms ease" />
+            <span style="position:absolute; left:18px; top:18px; background:#111010; color:#FAF7F2; padding:8px 14px; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase">Showcase reel</span>
+            <span style="position:absolute; right:18px; bottom:18px; width:62px; height:62px; border-radius:999px; background:#D8F24B; color:#111010; display:flex; align-items:center; justify-content:center; font-size:16px">▶</span>
+          </div>
+          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding-bottom:14px; border-bottom:1px solid #DCD6CB">
+            <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:26px; letter-spacing:-0.03em">Featured session</h3>
+            <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62; white-space:nowrap">Dubbing</span>
+          </div>
+        </a>
+      
+        <a href="https://www.linkedin.com/in/sonal-khanna-96869215a" target="_blank" rel="noopener" class="hv25" style="flex:none; width:min(560px,84vw); scroll-snap-align:start; display:flex; flex-direction:column; gap:18px; transition:transform 400ms cubic-bezier(.2,.8,.2,1)">
+          <div style="position:relative; width:100%; aspect-ratio:16/10; overflow:hidden; background:#E7E2D8">
+            <img src="https://imgproxy.gamma.app/resize/quality:80/resizing_type:fit/width:2000/https://cdn.gamma.app/wgazdhl81cgagf7/d033833af41e477385ddc96ebfae8c7f/original/WhatsApp-Image-2026-07-19-at-11.51.15-PM.jpeg" alt="Booth sessions" loading="lazy" class="hv26" style="display:block; width:100%; height:100%; object-fit:cover; transition:transform 700ms cubic-bezier(.2,.8,.2,1), filter 500ms ease" />
+            <span style="position:absolute; left:18px; top:18px; background:#111010; color:#FAF7F2; padding:8px 14px; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase">Portrait</span>
+            <span style="position:absolute; right:18px; bottom:18px; width:62px; height:62px; border-radius:999px; background:#D8F24B; color:#111010; display:flex; align-items:center; justify-content:center; font-size:16px">▶</span>
+          </div>
+          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding-bottom:14px; border-bottom:1px solid #DCD6CB">
+            <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:26px; letter-spacing:-0.03em">Booth sessions</h3>
+            <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62; white-space:nowrap">Commercials</span>
+          </div>
+        </a>
+      
+    </div>
+  </section>
+
+  <section id="specs" data-screen-label="Specs and process" style="background:#111010; color:#FAF7F2; padding:120px clamp(20px,5vw,40px)">
+    <div style="max-width:1600px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:80px">
+      <div style="display:flex; flex-direction:column; gap:32px">
+        <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#D8F24B">Technical specs &amp; delivery</span>
+        <h2 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(34px,4.2vw,64px); line-height:0.92; letter-spacing:-0.04em">Clean audio, <br />zero hassle.</h2>
+        <div style="display:flex; flex-direction:column">
+          
+            <div style="display:grid; grid-template-columns:minmax(0,0.44fr) minmax(0,1fr); gap:20px; padding:22px 0; border-top:1px solid #2E2C29; font-size:16px; line-height:1.5">
+              <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#8C877E; padding-top:3px">Recording</span>
+              <span>Treated home studio; pro booth available on request.</span>
+            </div>
+          
+            <div style="display:grid; grid-template-columns:minmax(0,0.44fr) minmax(0,1fr); gap:20px; padding:22px 0; border-top:1px solid #2E2C29; font-size:16px; line-height:1.5">
+              <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#8C877E; padding-top:3px">Formats</span>
+              <span>24-bit WAV at 48kHz (or your spec), MP3, MP4.</span>
+            </div>
+          
+            <div style="display:grid; grid-template-columns:minmax(0,0.44fr) minmax(0,1fr); gap:20px; padding:22px 0; border-top:1px solid #2E2C29; font-size:16px; line-height:1.5">
+              <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#8C877E; padding-top:3px">Post</span>
+              <span>Noise reduction, de-essing, normalization, basic mastering.</span>
+            </div>
+          
+            <div style="display:grid; grid-template-columns:minmax(0,0.44fr) minmax(0,1fr); gap:20px; padding:22px 0; border-top:1px solid #2E2C29; font-size:16px; line-height:1.5">
+              <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#8C877E; padding-top:3px">Transfer</span>
+              <span>WeTransfer, Google Drive or Dropbox links.</span>
+            </div>
+          
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:32px">
+        <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#D8F24B">How we work</span>
+        <h2 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(34px,4.2vw,64px); line-height:0.92; letter-spacing:-0.04em">Four steps, <br />start to finish.</h2>
+        <div id="steps-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:1px; background:#2E2C29; border:1px solid #2E2C29">
+          
+            <div style="background:#111010; padding:26px 22px 32px; display:flex; flex-direction:column; gap:12px; min-height:200px; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+              <span style="font-family:'Archivo Black',sans-serif; font-size:40px; letter-spacing:-0.04em; color:#2E2C29">01</span>
+              <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:18px; letter-spacing:-0.02em">Brief</h3>
+              <p style="margin:0; font-size:14px; line-height:1.55; color:#A9A49B">Script, reference tone, platform and deadline.</p>
+            </div>
+          
+            <div style="background:#111010; padding:26px 22px 32px; display:flex; flex-direction:column; gap:12px; min-height:200px; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+              <span style="font-family:'Archivo Black',sans-serif; font-size:40px; letter-spacing:-0.04em; color:#2E2C29">02</span>
+              <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:18px; letter-spacing:-0.02em">Record</h3>
+              <p style="margin:0; font-size:14px; line-height:1.55; color:#A9A49B">Guided or self-directed takes, options included.</p>
+            </div>
+          
+            <div style="background:#111010; padding:26px 22px 32px; display:flex; flex-direction:column; gap:12px; min-height:200px; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+              <span style="font-family:'Archivo Black',sans-serif; font-size:40px; letter-spacing:-0.04em; color:#2E2C29">03</span>
+              <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:18px; letter-spacing:-0.02em">Revise</h3>
+              <p style="margin:0; font-size:14px; line-height:1.55; color:#A9A49B">Clear revision passes on lines you flag.</p>
+            </div>
+          
+            <div style="background:#111010; padding:26px 22px 32px; display:flex; flex-direction:column; gap:12px; min-height:200px; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+              <span style="font-family:'Archivo Black',sans-serif; font-size:40px; letter-spacing:-0.04em; color:#2E2C29">04</span>
+              <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:18px; letter-spacing:-0.02em">Master</h3>
+              <p style="margin:0; font-size:14px; line-height:1.55; color:#A9A49B">Final files optimized for your platform.</p>
+            </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+      <section data-screen-label="Social proof" style="padding:120px clamp(20px,5vw,40px); max-width:1600px; margin:0 auto">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap; margin-bottom:48px">
+        <h2 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(38px,5vw,72px); line-height:0.9; letter-spacing:-0.04em">Kind words &amp; <span style="color:#E4552C">receipts</span></h2>
+        <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:#6F6A62">Client feedback</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:24px; align-items:stretch">
+        <div style="border:2px solid #111010; background:#FAF7F2; padding:14px">
+          <img src="https://imgproxy.gamma.app/resize/quality:80/resizing_type:fit/width:2000/https://cdn.gamma.app/wgazdhl81cgagf7/38f281f673924c1089d9bac94dae49cb/original/image.png" alt="Client feedback screenshot" style="display:block; width:100%; height:auto; background:#E7E2D8" />
+        </div>
+        <div style="border:2px dashed #C4BDB1; display:flex; flex-direction:column; justify-content:center; gap:12px; padding:34px; min-height:260px">
+          <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#8C877E">Slot 02</span>
+          <p style="margin:0; font-family:'Space Mono',monospace; font-size:13px; line-height:1.7; color:#6F6A62">Drop a client screenshot or a one-line quote + name and role here.</p>
+        </div>
+        <div style="background:#D8F24B; padding:34px; display:flex; flex-direction:column; justify-content:space-between; gap:24px; min-height:260px">
+          <p style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(22px,2.2vw,30px); line-height:1.12; letter-spacing:-0.025em">Share your brief — script, style, deadline — and get availability plus a tailored quote back.</p>
+          <a href="#contact" class="hv27" style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; padding-bottom:5px; align-self:flex-start; transition:border-color 200ms ease">Send the brief →</a>
+        </div>
+      </div>
+    </section>
+  
+  <section id="contact" data-screen-label="Contact" style="position:relative; padding:clamp(90px,16vw,130px) clamp(20px,5vw,40px) 110px; background:#FAF7F2; border-top:2px solid #111010">
+    <div style="max-width:1600px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:44px; text-align:center">
+      <div style="display:flex; align-items:center; gap:16px; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#6F6A62">
+        <span style="width:8px; height:8px; background:#E4552C; border-radius:999px; display:block"></span>
+        Booking now — Madurai, Tamil Nadu
+      </div>
+      <h2 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(50px,10vw,180px); line-height:0.82; letter-spacing:-0.05em; max-width:16ch">Got a script? Let's talk.</h2>
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; justify-content:center">
+        <a href="mailto:voicedbysonal@gmail.com?subject=Voice%20Over%20Enquiry" class="hv28" style="padding:22px 34px; border-radius:999px; font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.16em; text-transform:uppercase; transition:background 200ms ease">Email me</a>
+        <a href="https://wa.me/919994837143?text=Hi%2C%20I'm%20interested%20in%20your%20voice%20over%20services" target="_blank" rel="noopener" class="hv29" style="border:2px solid #111010; padding:20px 32px; border-radius:999px; font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.16em; text-transform:uppercase; transition:background 200ms ease">WhatsApp</a>
+        <a href="https://www.linkedin.com/in/sonal-khanna-96869215a" target="_blank" rel="noopener" class="hv30" style="border:2px solid #111010; padding:20px 32px; border-radius:999px; font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.16em; text-transform:uppercase; transition:background 200ms ease">LinkedIn</a>
+      </div>
+      <p style="margin:0; font-size:15px; line-height:1.6; color:#6F6A62; max-width:60ch">Include project type, target language (English / Hindi / Sindhi), file format and deadline for the fastest reply.</p>
+    </div>
+  </section>
+
+  <footer style="background:#111010; color:#FAF7F2; padding:70px clamp(20px,5vw,40px) 40px">
+    <div style="max-width:1600px; margin:0 auto; display:flex; flex-wrap:wrap; gap:40px; justify-content:space-between; align-items:flex-start">
+      <div style="display:flex; flex-direction:column; gap:18px">
+        <div style="display:flex; align-items:center; gap:10px">
+          <span style="width:24px; height:24px; background:#D8F24B; display:block"></span>
+          <span style="font-family:'Archivo Black',sans-serif; font-size:20px; letter-spacing:-0.02em">voicedbysonal</span>
+        </div>
+        <p style="margin:0; font-size:14px; line-height:1.7; color:#8C877E; max-width:34ch">Sonal Khanna — freelance voice &amp; dubbing artist. Madurai, Tamil Nadu, India.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.06em">
+        <a href="mailto:voicedbysonal@gmail.com" class="hv31" style="transition:color 200ms ease">voicedbysonal@gmail.com</a>
+        <a href="tel:+919994837143" class="hv32" style="transition:color 200ms ease">+91 99948 37143</a>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase">
+        <a href="#domains" class="hv33" style="transition:color 200ms ease">01 Domains</a>
+        <a href="#demos" class="hv34" style="transition:color 200ms ease">02 Demos</a>
+        <a href="#work" class="hv35" style="transition:color 200ms ease">03 Work</a>
+        <a href="#specs" class="hv36" style="transition:color 200ms ease">04 Specs</a>
+        <a href="#contact" class="hv37" style="transition:color 200ms ease">05 Contact</a>
+      </div>
+    </div>
+    <div style="max-width:1600px; margin:56px auto 0; padding-top:22px; border-top:1px solid #2E2C29; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">© 2026 voicedbysonal — all voices reserved</div>
+  </footer>
+</div>
+
+
+<script>
+  function toggleMenu() {
+    var menu = document.getElementById('mobile-menu');
+    var toggle = document.getElementById('nav-toggle');
+    var icon = document.getElementById('nav-toggle-icon');
+    var open = menu.style.display === 'flex';
+    menu.style.display = open ? 'none' : 'flex';
+    toggle.setAttribute('aria-expanded', String(!open));
+    icon.textContent = open ? '☰' : '✕';
+  }
+  function closeMenu() {
+    document.getElementById('mobile-menu').style.display = 'none';
+    document.getElementById('nav-toggle').setAttribute('aria-expanded', 'false');
+    document.getElementById('nav-toggle-icon').textContent = '☰';
+  }
+  function scrollRail(dir) {
+    var el = document.getElementById('rail');
+    if (!el) return;
+    el.scrollBy({ left: dir * Math.min(el.clientWidth * 0.8, 700), behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>

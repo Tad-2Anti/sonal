@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #FAF7F2; color: #111010; font-family: Archivo, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  a { color: #111010; text-decoration: none; }
+  a:hover { color: #E4552C; }
+  ::selection { background: #D8F24B; color: #111010; }
+  @keyframes sq-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes sq-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes sq-bar { 0%,100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+  @keyframes sq-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  #nav-full { display: flex; }
+  #nav-toggle { display: none; }
+  @media (max-width: 760px) {
+    #nav-full { display: none; }
+    #nav-toggle { display: flex; }
+  }
+  #domains-grid > article:nth-child(1) { animation-delay: 0ms; }
+  #domains-grid > article:nth-child(2) { animation-delay: 60ms; }
+  #domains-grid > article:nth-child(3) { animation-delay: 120ms; }
+  #domains-grid > article:nth-child(4) { animation-delay: 180ms; }
+  #domains-grid > article:nth-child(5) { animation-delay: 240ms; }
+  #domains-grid > article:nth-child(6) { animation-delay: 300ms; }
+  #reels-grid > a:nth-child(1) { animation-delay: 0ms; }
+  #reels-grid > a:nth-child(2) { animation-delay: 80ms; }
+  #reels-grid > a:nth-child(3) { animation-delay: 160ms; }
+  #reels-grid > a:nth-child(4) { animation-delay: 240ms; }
+  #reasons-list > div:nth-child(1) { animation-delay: 0ms; }
+  #reasons-list > div:nth-child(2) { animation-delay: 90ms; }
+  #reasons-list > div:nth-child(3) { animation-delay: 180ms; }
+  #steps-grid > div:nth-child(1) { animation-delay: 0ms; }
+  #steps-grid > div:nth-child(2) { animation-delay: 70ms; }
+  #steps-grid > div:nth-child(3) { animation-delay: 140ms; }
+  #steps-grid > div:nth-child(4) { animation-delay: 210ms; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</helmet>
+
+<div style="width:100%; overflow-x:hidden; background:#FAF7F2">
+
+  <header style="position:fixed; top:0; left:0; right:0; z-index:80; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:16px clamp(20px,5vw,40px); mix-blend-mode:normal">
+    <a href="#top" style="display:flex; align-items:center; gap:10px">
+      <span style="width:26px; height:26px; background:#111010; display:block"></span>
+      <span style="font-family:'Archivo Black',Helvetica,sans-serif; font-size:19px; letter-spacing:-0.02em">voicedbysonal</span>
+    </a>
+    <nav id="nav-full" style="align-items:center; gap:28px; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase">
+      <a href="#domains" style="padding:4px 0; border-bottom:2px solid transparent; transition:border-color 200ms ease" style-hover="border-bottom:2px solid #D8F24B; color:#111010">Domains</a>
+      <a href="#demos" style="padding:4px 0; border-bottom:2px solid transparent; transition:border-color 200ms ease" style-hover="border-bottom:2px solid #D8F24B; color:#111010">Demos</a>
+      <a href="#work" style="padding:4px 0; border-bottom:2px solid transparent; transition:border-color 200ms ease" style-hover="border-bottom:2px solid #D8F24B; color:#111010">Work</a>
+      <a href="#specs" style="padding:4px 0; border-bottom:2px solid transparent; transition:border-color 200ms ease" style-hover="border-bottom:2px solid #D8F24B; color:#111010">Specs</a>
+      <a href="#contact" style="display:inline-flex; align-items:center; gap:8px; background:#111010; color:#FAF7F2; padding:12px 20px; border-radius:999px; white-space:nowrap; transition:background 200ms ease" style-hover="background:#E4552C; color:#FFFFFF">Let's talk</a>
+    </nav>
+    <button type="button" id="nav-toggle" onClick="{{ toggleMenu }}" aria-label="Toggle menu" aria-expanded="{{ menuOpen }}" style="align-items:center; justify-content:center; width:44px; height:44px; border-radius:999px; border:2px solid #111010; background:transparent; cursor:pointer; font-size:18px; line-height:1; color:#111010">{{ menuIcon }}</button>
+  </header>
+
+  <div id="mobile-menu" style="display:{{ mobileMenuDisplay }}; position:fixed; top:0; left:0; right:0; z-index:90; background:#FAF7F2; border-bottom:2px solid #111010; flex-direction:column; padding:90px clamp(20px,5vw,40px) 34px; gap:6px; font-family:'Space Mono',monospace; font-size:14px; letter-spacing:0.14em; text-transform:uppercase">
+    <a href="#domains" onClick="{{ closeMenu }}" style="padding:16px 0; border-bottom:1px solid #DCD6CB">Domains</a>
+    <a href="#demos" onClick="{{ closeMenu }}" style="padding:16px 0; border-bottom:1px solid #DCD6CB">Demos</a>
+    <a href="#work" onClick="{{ closeMenu }}" style="padding:16px 0; border-bottom:1px solid #DCD6CB">Work</a>
+    <a href="#specs" onClick="{{ closeMenu }}" style="padding:16px 0; border-bottom:1px solid #DCD6CB">Specs</a>
+    <a href="#contact" onClick="{{ closeMenu }}" style="display:inline-flex; align-items:center; justify-content:center; margin-top:14px; background:#111010; color:#FAF7F2; padding:16px 20px; border-radius:999px">Let's talk</a>
+  </div>
+
+  <section id="top" data-screen-label="Hero" style="position:relative; padding:clamp(110px,18vw,150px) clamp(20px,5vw,40px) 0; max-width:1600px; margin:0 auto">
+    <div style="position:absolute; top:clamp(90px,16vw,190px); right:clamp(20px,6vw,60px); width:clamp(70px,14vw,150px); height:clamp(70px,14vw,150px); border:2px solid #111010; transform:rotate(14deg); opacity:0.35"></div>
+    <div style="position:absolute; top:clamp(60px,11vw,120px); right:clamp(60px,15vw,150px); width:clamp(70px,14vw,150px); height:clamp(70px,14vw,150px); border:2px solid #E4552C; transform:rotate(-8deg); opacity:0.5"></div>
+
+    <div style="display:flex; align-items:center; gap:14px; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#6F6A62; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+      <span style="width:36px; height:2px; background:#E4552C; display:block"></span>
+      Freelance Voice &amp; Dubbing Artist — Madurai, India
+    </div>
+
+    <h1 style="margin:26px 0 0; font-family:'Archivo Black',Helvetica,sans-serif; font-weight:400; font-size:clamp(52px,8.4vw,148px); line-height:0.86; letter-spacing:-0.045em; text-wrap:balance; max-width:15ch; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both; animation-delay:70ms">
+      One voice.
+      <span style="display:block">
+        <span style="text-decoration:line-through; text-decoration-thickness:0.07em; color:#B4AEA4">ordinary</span>
+        <span style="position:relative; display:inline-block; padding:0 0.08em">
+          <span style="position:absolute; left:0; right:0; bottom:0.1em; height:0.42em; background:#D8F24B; z-index:0"></span>
+          <span style="position:relative; z-index:1">endless</span>
+        </span>
+      </span>
+      <span style="display:block">range.</span>
+    </h1>
+
+    <div style="display:flex; flex-wrap:wrap; gap:60px; align-items:flex-end; margin-top:56px">
+      <div style="flex:1 1 460px; min-width:300px; display:flex; flex-direction:column; gap:34px; padding-bottom:20px; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both; animation-delay:140ms">
+        <p style="margin:0; font-size:20px; line-height:1.5; max-width:52ch; color:#3A3733">
+          A confident, versatile voice for commercials, brand campaigns, narration, IVR, OTT dubbing and character work — in <strong style="font-weight:700">Indian English, Hindi and Sindhi</strong>, delivered with studio clarity and fast turnarounds.
+        </p>
+        <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap">
+          <a href="#demos" style="display:inline-flex; align-items:center; gap:14px; background:#111010; color:#FAF7F2; padding:20px 30px; border-radius:999px; font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.16em; text-transform:uppercase; transition:background 200ms ease" style-hover="background:#E4552C; color:#FFFFFF">
+            <span style="width:9px; height:9px; background:#D8F24B; border-radius:999px; display:block"></span>
+            Hear the reel
+          </a>
+          <a href="#contact" style="display:inline-flex; align-items:center; gap:10px; padding:20px 4px; border-bottom:2px solid #111010; font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.16em; text-transform:uppercase; transition:border-color 200ms ease" style-hover="border-bottom:2px solid #E4552C">Book a slot →</a>
+        </div>
+        <div style="display:flex; gap:40px; padding-top:8px; border-top:1px solid #DCD6CB">
+          <div style="display:flex; flex-direction:column; gap:2px; padding-top:16px">
+            <span style="font-family:'Archivo Black',sans-serif; font-size:34px; letter-spacing:-0.03em">3</span>
+            <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">Languages</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:2px; padding-top:16px">
+            <span style="font-family:'Archivo Black',sans-serif; font-size:34px; letter-spacing:-0.03em">24h</span>
+            <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">Rush delivery</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:2px; padding-top:16px">
+            <span style="font-family:'Archivo Black',sans-serif; font-size:34px; letter-spacing:-0.03em">24-bit</span>
+            <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">WAV masters</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="position:relative; flex:1 1 300px; min-width:260px; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both; animation-delay:220ms">
+        <div style="position:absolute; inset:18px -18px -18px 18px; background:#D8F24B"></div>
+        <img src="https://imgproxy.gamma.app/resize/quality:80/resizing_type:fit/width:2000/https://cdn.gamma.app/wgazdhl81cgagf7/d033833af41e477385ddc96ebfae8c7f/original/WhatsApp-Image-2026-07-19-at-11.51.15-PM.jpeg" alt="Sonal Khanna" style="position:relative; display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 30%; background:#E7E2D8; filter:grayscale(1) contrast(1.06)" />
+        <div style="position:absolute; left:-26px; bottom:34px; background:#111010; color:#FAF7F2; padding:14px 18px; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; transform:rotate(-3deg)">Sonal Khanna</div>
+      </div>
+    </div>
+  </section>
+
+  <div style="margin-top:90px; padding:22px 0; border-top:2px solid #111010; border-bottom:2px solid #111010; overflow:hidden; background:#FAF7F2">
+    <div style="display:flex; width:max-content; animation:sq-marquee 32s linear infinite">
+      <div style="display:flex; align-items:center; gap:44px; padding-right:44px; font-family:'Archivo Black',sans-serif; font-size:30px; letter-spacing:-0.02em; text-transform:uppercase; white-space:nowrap">
+        <span>Commercials</span><span style="color:#E4552C">◆</span>
+        <span>OTT Dubbing</span><span style="color:#E4552C">◆</span>
+        <span>Narration</span><span style="color:#E4552C">◆</span>
+        <span>IVR &amp; Corporate</span><span style="color:#E4552C">◆</span>
+        <span>AI Voice Agents</span><span style="color:#E4552C">◆</span>
+        <span>Character Work</span><span style="color:#E4552C">◆</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:44px; padding-right:44px; font-family:'Archivo Black',sans-serif; font-size:30px; letter-spacing:-0.02em; text-transform:uppercase; white-space:nowrap">
+        <span>Commercials</span><span style="color:#E4552C">◆</span>
+        <span>OTT Dubbing</span><span style="color:#E4552C">◆</span>
+        <span>Narration</span><span style="color:#E4552C">◆</span>
+        <span>IVR &amp; Corporate</span><span style="color:#E4552C">◆</span>
+        <span>AI Voice Agents</span><span style="color:#E4552C">◆</span>
+        <span>Character Work</span><span style="color:#E4552C">◆</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="domains" data-screen-label="Domains" style="position:relative; padding:120px clamp(20px,5vw,40px); max-width:1600px; margin:0 auto">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap">
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:20ch">
+        <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#6F6A62">What I voice</span>
+        <h2 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(38px,5vw,80px); line-height:0.9; letter-spacing:-0.04em">Six domains, one <span style="color:#E4552C">instrument</span>.</h2>
+      </div>
+      <p style="margin:0 0 10px; max-width:38ch; font-size:17px; line-height:1.6; color:#3A3733">Every read is built around the brief: energy for ads, restraint for narration, precision for lip-sync. Same voice, tuned to the room.</p>
+    </div>
+
+    <div id="domains-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:1px; margin-top:64px; background:#DCD6CB; border:1px solid #DCD6CB">
+      <sc-for list="{{ domains }}" as="d" hint-placeholder-count="6">
+        <article style="display:flex; flex-direction:column; gap:14px; padding:40px 34px 46px; background:#FAF7F2; min-height:300px; transition:background 300ms ease, color 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both" style-hover="background:#111010; color:#FAF7F2">
+          <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.16em; color:#E4552C">{{ d.num }}</span>
+          <h3 style="margin:6px 0 0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:26px; line-height:1.05; letter-spacing:-0.025em">{{ d.title }}</h3>
+          <p style="margin:0; font-size:15px; line-height:1.6; opacity:0.78">{{ d.body }}</p>
+          <span style="margin-top:auto; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; opacity:0.55">{{ d.tag }}</span>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-screen-label="Why hire me" style="background:#111010; color:#FAF7F2; padding:120px clamp(20px,5vw,40px)">
+    <div style="max-width:1600px; margin:0 auto; display:flex; flex-wrap:wrap; gap:70px; align-items:center">
+      <div style="position:relative; flex:1 1 320px; min-width:280px">
+        <img src="https://imgproxy.gamma.app/resize/quality:80/resizing_type:fit/width:2000/https://cdn.gamma.app/wgazdhl81cgagf7/cfc1062a5a1743cea961bb8bd62e7fad/original/image.jpeg" alt="Recording session" style="display:block; width:100%; aspect-ratio:3/4; object-fit:cover; background:#232120; filter:grayscale(1) contrast(1.1)" />
+        <div style="position:absolute; right:-22px; top:-22px; width:96px; height:96px; border-radius:999px; background:#D8F24B; color:#111010; display:flex; align-items:center; justify-content:center; text-align:center; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; line-height:1.4; animation:sq-spin 18s linear infinite">Studio<br />ready</div>
+      </div>
+      <div style="flex:2 1 480px; min-width:320px; display:flex; flex-direction:column; gap:40px">
+        <h2 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(36px,4.6vw,72px); line-height:0.92; letter-spacing:-0.04em">Why brands keep <span style="position:relative; display:inline-block"><span style="position:absolute; left:-2px; right:-2px; bottom:0.12em; height:0.36em; background:#E4552C"></span><span style="position:relative">coming back</span></span></h2>
+        <div id="reasons-list" style="display:flex; flex-direction:column">
+          <sc-for list="{{ reasons }}" as="r" hint-placeholder-count="3">
+            <div style="display:grid; grid-template-columns:64px minmax(0,1fr); gap:20px; padding:28px 0; border-top:1px solid #2E2C29; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+              <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.16em; color:#D8F24B; padding-top:6px">{{ r.num }}</span>
+              <div style="display:flex; flex-direction:column; gap:8px">
+                <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:24px; letter-spacing:-0.02em">{{ r.title }}</h3>
+                <p style="margin:0; font-size:16px; line-height:1.6; color:#A9A49B; max-width:52ch">{{ r.body }}</p>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demos" data-screen-label="Demo reels" style="padding:120px clamp(20px,5vw,40px); max-width:1600px; margin:0 auto">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap; margin-bottom:56px">
+      <div style="display:flex; flex-direction:column; gap:18px">
+        <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#6F6A62">Demo reel library</span>
+        <h2 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(38px,5vw,80px); line-height:0.9; letter-spacing:-0.04em; max-width:18ch">Press play. Pick your tone.</h2>
+      </div>
+      <a href="https://onedrive.live.com/?cid=65dba510307f2d75&amp;id=65DBA510307F2D75%21sebe3e615a1054ac5b1a1e00e84f1a740&amp;e=1PNNf5" target="_blank" rel="noopener" style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; border-bottom:2px solid #111010; padding-bottom:6px; transition:border-color 200ms ease" style-hover="border-bottom:2px solid #E4552C">Full library +</a>
+    </div>
+
+    <div id="reels-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:24px">
+      <sc-for list="{{ reels }}" as="r" hint-placeholder-count="4">
+        <a href="{{ r.url }}" target="_blank" rel="noopener" style="display:flex; flex-direction:column; gap:26px; padding:30px 30px 26px; border:2px solid #111010; background:#FAF7F2; transition:background 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both" style-hover="background:#D8F24B">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px">
+            <div style="display:flex; flex-direction:column; gap:6px">
+              <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#6F6A62">{{ r.lang }}</span>
+              <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:28px; letter-spacing:-0.03em">{{ r.title }}</h3>
+            </div>
+            <span style="flex:none; width:52px; height:52px; border-radius:999px; background:#111010; color:#FAF7F2; display:flex; align-items:center; justify-content:center; font-size:15px">▶</span>
+          </div>
+          <div style="display:flex; align-items:flex-end; gap:3px; height:52px">
+            <sc-for list="{{ r.bars }}" as="b" hint-placeholder-count="40">
+              <span style="flex:1; background:#111010; height:{{ b.h }}; transform-origin:bottom; animation:sq-bar {{ b.dur }} ease-in-out {{ b.delay }} infinite"></span>
+            </sc-for>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">
+            <span>{{ r.style }}</span>
+            <span>{{ r.len }}</span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="work" data-screen-label="Featured work" style="padding:0 0 120px">
+    <div style="max-width:1600px; margin:0 auto; padding:0 clamp(20px,5vw,40px); display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap; margin-bottom:48px">
+      <h2 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(38px,5vw,80px); line-height:0.9; letter-spacing:-0.04em; max-width:20ch">Featured <span style="color:#E4552C">projects</span></h2>
+      <div style="display:flex; align-items:center; gap:12px">
+        <button type="button" onClick="{{ prev }}" aria-label="Previous projects" style="width:56px; height:56px; border-radius:999px; border:2px solid #111010; background:transparent; cursor:pointer; font-size:16px; transition:background 200ms ease" style-hover="background:#111010; color:#FAF7F2">←</button>
+        <button type="button" onClick="{{ next }}" aria-label="Next projects" style="width:56px; height:56px; border-radius:999px; border:2px solid #111010; background:transparent; cursor:pointer; font-size:16px; transition:background 200ms ease" style-hover="background:#111010; color:#FAF7F2">→</button>
+      </div>
+    </div>
+    <div ref="{{ railRef }}" style="display:flex; gap:24px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px clamp(20px,5vw,40px) 30px; scrollbar-width:none">
+      <sc-for list="{{ projects }}" as="p" hint-placeholder-count="0">
+        <a href="{{ p.url }}" target="_blank" rel="noopener" style="flex:none; width:min(560px,84vw); scroll-snap-align:start; display:flex; flex-direction:column; gap:18px; transition:transform 400ms cubic-bezier(.2,.8,.2,1)" style-hover="transform:translateY(-4px)">
+          <div style="position:relative; width:100%; aspect-ratio:16/10; overflow:hidden; background:#E7E2D8">
+            <img src="{{ p.img }}" alt="{{ p.title }}" loading="lazy" style="display:block; width:100%; height:100%; object-fit:cover; filter:grayscale(1); transition:transform 700ms cubic-bezier(.2,.8,.2,1), filter 500ms ease" style-hover="transform:scale(1.05); filter:grayscale(0)" />
+            <span style="position:absolute; left:18px; top:18px; background:#111010; color:#FAF7F2; padding:8px 14px; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase">{{ p.kind }}</span>
+            <span style="position:absolute; right:18px; bottom:18px; width:62px; height:62px; border-radius:999px; background:#D8F24B; color:#111010; display:flex; align-items:center; justify-content:center; font-size:16px">▶</span>
+          </div>
+          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding-bottom:14px; border-bottom:1px solid #DCD6CB">
+            <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:26px; letter-spacing:-0.03em">{{ p.title }}</h3>
+            <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62; white-space:nowrap">{{ p.role }}</span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="specs" data-screen-label="Specs and process" style="background:#111010; color:#FAF7F2; padding:120px clamp(20px,5vw,40px)">
+    <div style="max-width:1600px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:80px">
+      <div style="display:flex; flex-direction:column; gap:32px">
+        <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#D8F24B">Technical specs &amp; delivery</span>
+        <h2 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(34px,4.2vw,64px); line-height:0.92; letter-spacing:-0.04em">Clean audio, <br />zero hassle.</h2>
+        <div style="display:flex; flex-direction:column">
+          <sc-for list="{{ specs }}" as="s" hint-placeholder-count="4">
+            <div style="display:grid; grid-template-columns:minmax(0,0.44fr) minmax(0,1fr); gap:20px; padding:22px 0; border-top:1px solid #2E2C29; font-size:16px; line-height:1.5">
+              <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#8C877E; padding-top:3px">{{ s.k }}</span>
+              <span>{{ s.v }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:32px">
+        <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#D8F24B">How we work</span>
+        <h2 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(34px,4.2vw,64px); line-height:0.92; letter-spacing:-0.04em">Four steps, <br />start to finish.</h2>
+        <div id="steps-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:1px; background:#2E2C29; border:1px solid #2E2C29">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+            <div style="background:#111010; padding:26px 22px 32px; display:flex; flex-direction:column; gap:12px; min-height:200px; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+              <span style="font-family:'Archivo Black',sans-serif; font-size:40px; letter-spacing:-0.04em; color:#2E2C29">{{ s.num }}</span>
+              <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:18px; letter-spacing:-0.02em">{{ s.title }}</h3>
+              <p style="margin:0; font-size:14px; line-height:1.55; color:#A9A49B">{{ s.body }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <sc-if value="{{ showProof }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="Social proof" style="padding:120px clamp(20px,5vw,40px); max-width:1600px; margin:0 auto">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap; margin-bottom:48px">
+        <h2 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(38px,5vw,72px); line-height:0.9; letter-spacing:-0.04em">Kind words &amp; <span style="color:#E4552C">receipts</span></h2>
+        <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:#6F6A62">Client feedback</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:24px; align-items:stretch">
+        <div style="border:2px solid #111010; background:#FAF7F2; padding:14px">
+          <img src="https://imgproxy.gamma.app/resize/quality:80/resizing_type:fit/width:2000/https://cdn.gamma.app/wgazdhl81cgagf7/38f281f673924c1089d9bac94dae49cb/original/image.png" alt="Client feedback screenshot" style="display:block; width:100%; height:auto; background:#E7E2D8" />
+        </div>
+        <div style="border:2px dashed #C4BDB1; display:flex; flex-direction:column; justify-content:center; gap:12px; padding:34px; min-height:260px">
+          <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#8C877E">Slot 02</span>
+          <p style="margin:0; font-family:'Space Mono',monospace; font-size:13px; line-height:1.7; color:#6F6A62">Drop a client screenshot or a one-line quote + name and role here.</p>
+        </div>
+        <div style="background:#D8F24B; padding:34px; display:flex; flex-direction:column; justify-content:space-between; gap:24px; min-height:260px">
+          <p style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(22px,2.2vw,30px); line-height:1.12; letter-spacing:-0.025em">Share your brief — script, style, deadline — and get availability plus a tailored quote back.</p>
+          <a href="#contact" style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; border-bottom:2px solid #111010; padding-bottom:5px; align-self:flex-start; transition:border-color 200ms ease" style-hover="border-bottom:2px solid #FAF7F2">Send the brief →</a>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <section id="contact" data-screen-label="Contact" style="position:relative; padding:clamp(90px,16vw,130px) clamp(20px,5vw,40px) 110px; background:#FAF7F2; border-top:2px solid #111010">
+    <div style="max-width:1600px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:44px; text-align:center">
+      <div style="display:flex; align-items:center; gap:16px; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#6F6A62">
+        <span style="width:8px; height:8px; background:#E4552C; border-radius:999px; display:block"></span>
+        Booking now — Madurai, Tamil Nadu
+      </div>
+      <h2 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(50px,10vw,180px); line-height:0.82; letter-spacing:-0.05em; max-width:16ch">{{ ctaHeadline }}</h2>
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; justify-content:center">
+        <a href="mailto:voicedbysonal@gmail.com?subject=Voice%20Over%20Enquiry" style="background:#111010; color:#FAF7F2; padding:22px 34px; border-radius:999px; font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.16em; text-transform:uppercase; transition:background 200ms ease" style-hover="background:#E4552C; color:#FFFFFF">Email me</a>
+        <a href="https://wa.me/919994837143?text=Hi%2C%20I'm%20interested%20in%20your%20voice%20over%20services" target="_blank" rel="noopener" style="border:2px solid #111010; padding:20px 32px; border-radius:999px; font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.16em; text-transform:uppercase; transition:background 200ms ease" style-hover="background:#D8F24B">WhatsApp</a>
+        <a href="https://www.linkedin.com/in/sonal-khanna-96869215a" target="_blank" rel="noopener" style="border:2px solid #111010; padding:20px 32px; border-radius:999px; font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.16em; text-transform:uppercase; transition:background 200ms ease" style-hover="background:#D8F24B">LinkedIn</a>
+      </div>
+      <p style="margin:0; font-size:15px; line-height:1.6; color:#6F6A62; max-width:60ch">Include project type, target language (English / Hindi / Sindhi), file format and deadline for the fastest reply.</p>
+    </div>
+  </section>
+
+  <footer style="background:#111010; color:#FAF7F2; padding:70px clamp(20px,5vw,40px) 40px">
+    <div style="max-width:1600px; margin:0 auto; display:flex; flex-wrap:wrap; gap:40px; justify-content:space-between; align-items:flex-start">
+      <div style="display:flex; flex-direction:column; gap:18px">
+        <div style="display:flex; align-items:center; gap:10px">
+          <span style="width:24px; height:24px; background:#D8F24B; display:block"></span>
+          <span style="font-family:'Archivo Black',sans-serif; font-size:20px; letter-spacing:-0.02em">voicedbysonal</span>
+        </div>
+        <p style="margin:0; font-size:14px; line-height:1.7; color:#8C877E; max-width:34ch">Sonal Khanna — freelance voice &amp; dubbing artist. Madurai, Tamil Nadu, India.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.06em">
+        <a href="mailto:voicedbysonal@gmail.com" style="color:#FAF7F2; transition:color 200ms ease" style-hover="color:#D8F24B">voicedbysonal@gmail.com</a>
+        <a href="tel:+919994837143" style="color:#FAF7F2; transition:color 200ms ease" style-hover="color:#D8F24B">+91 99948 37143</a>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase">
+        <a href="#domains" style="color:#8C877E; transition:color 200ms ease" style-hover="color:#D8F24B">01 Domains</a>
+        <a href="#demos" style="color:#8C877E; transition:color 200ms ease" style-hover="color:#D8F24B">02 Demos</a>
+        <a href="#work" style="color:#8C877E; transition:color 200ms ease" style-hover="color:#D8F24B">03 Work</a>
+        <a href="#specs" style="color:#8C877E; transition:color 200ms ease" style-hover="color:#D8F24B">04 Specs</a>
+        <a href="#contact" style="color:#8C877E; transition:color 200ms ease" style-hover="color:#D8F24B">05 Contact</a>
+      </div>
+    </div>
+    <div style="max-width:1600px; margin:56px auto 0; padding-top:22px; border-top:1px solid #2E2C29; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">© 2026 voicedbysonal — all voices reserved</div>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;ctaHeadline&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Got a script? Let's talk.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;showProof&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+class Component extends DCLogic {
+  railRef = React.createRef();
+  state = { menuOpen: false };
+
+  bars(seed, n) {
+    const out = [];
+    let x = seed;
+    for (let i = 0; i < n; i++) {
+      x = (x * 9301 + 49297) % 233280;
+      const r = x / 233280;
+      out.push({ h: Math.round(14 + r * 86) + '%', dur: (0.9 + r * 1.1).toFixed(2) + 's', delay: (r * 0.9).toFixed(2) + 's' });
+    }
+    return out;
+  }
+
+  scrollRail(dir) {
+    const el = this.railRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * Math.min(el.clientWidth * 0.8, 700), behavior: 'smooth' });
+  }
+
+  toggleMenu() { this.setState(s => ({ menuOpen: !s.menuOpen })); }
+  closeMenu() { this.setState({ menuOpen: false }); }
+
+  renderVals() {
+    return {
+      ctaHeadline: this.props.ctaHeadline ?? "Got a script? Let's talk.",
+      showProof: this.props.showProof ?? true,
+      railRef: this.railRef,
+      next: () => this.scrollRail(1),
+      prev: () => this.scrollRail(-1),
+      menuOpen: this.state.menuOpen,
+      menuIcon: this.state.menuOpen ? '✕' : '☰',
+      mobileMenuDisplay: this.state.menuOpen ? 'flex' : 'none',
+      toggleMenu: () => this.toggleMenu(),
+      closeMenu: () => this.closeMenu(),
+      domains: [
+        { num: '01', title: 'Commercials & brand voicing', body: 'High-energy, persuasive reads for TV, radio, OTT and social. For brands that want clarity, impact and sophistication.', tag: 'Revisions tuned to brand tone' },
+        { num: '02', title: 'Dubbing & localization', body: 'Accurate lip-sync and emotion-forward localization for OTT, web series, shorts and features in English and Hindi.', tag: 'EN / HI / Sindhi' },
+        { num: '03', title: 'AI & voice agents', body: 'Neutral, friendly, endlessly repeatable voices for assistants, chatbots and conversational agents.', tag: 'Prompt-set recording' },
+        { num: '04', title: 'Narration & audiobooks', body: 'Narrative performances with warmth, nuance and vivid imagery — consistent tone across long-form runs.', tag: 'Long-form consistency' },
+        { num: '05', title: "IVR & corporate messaging", body: 'Professional tone and seamless articulation for IVR trees, voicemail and phone systems.', tag: 'Prompt lists at scale' },
+        { num: '06', title: 'Films, videos & documentaries', body: 'Explainers and corporate films delivered with clarity, authority and consistency across episodes.', tag: 'Series-safe delivery' }
+      ],
+      reasons: [
+        { num: '01', title: 'Studio-ready deliverables', body: '24-bit WAV, high-quality MP3, stems and vocal edits — delivered through secure file links.' },
+        { num: '02', title: 'Fast turnaround', body: 'Same-day or 24–48 hour delivery options for rush jobs, with priority revision passes.' },
+        { num: '03', title: 'Adaptive performance', body: 'Brand voice matching across authoritative, friendly, conversational and dramatic styles.' }
+      ],
+      reels: [
+        { lang: 'English', title: 'Drama', style: 'Emotive · character', len: 'Listen', url: 'https://1drv.ms/u/c/65dba510307f2d75/IQBrT2Jhy_Q1RoGIF58UVBLFASBJZSW6gb1ry95lIATg0L8?e=BKW8Js', bars: this.bars(11, 44) },
+        { lang: 'Hindi', title: 'Drama', style: 'Emotive · lip-sync', len: 'Listen', url: 'https://1drv.ms/u/c/65dba510307f2d75/IQAYr9jNPhovRY06vyUqb2UiAfjYIEZ4DqfMHj0dvTxdJyU?e=skmKaX', bars: this.bars(29, 44) },
+        { lang: 'English / Hindi', title: 'Commercial', style: 'Bright · persuasive', len: 'Full library', url: 'https://onedrive.live.com/?cid=65dba510307f2d75&id=65DBA510307F2D75%21sebe3e615a1054ac5b1a1e00e84f1a740&e=1PNNf5', bars: this.bars(53, 44) },
+        { lang: 'Neutral', title: 'Corporate & IVR', style: 'Calm · articulate', len: 'Full library', url: 'https://onedrive.live.com/?cid=65dba510307f2d75&id=65DBA510307F2D75%21sebe3e615a1054ac5b1a1e00e84f1a740&e=1PNNf5', bars: this.bars(77, 44) }
+      ],
+      projects: [
+        { kind: 'Food brand · YouTube', title: 'SVĀDISTA', role: 'Voice + narration', img: 'https://cdn.gamma.app/wgazdhl81cgagf7/f777b89ea165412da1acfe3b78c0c72c/original/hq2.jpg', url: 'https://www.youtube.com/watch?v=rMqmBnMPCEk' },
+        { kind: 'Showcase reel', title: 'Featured session', role: 'Dubbing', img: 'https://imgproxy.gamma.app/resize/quality:80/resizing_type:fit/width:2000/https://cdn.gamma.app/wgazdhl81cgagf7/cfc1062a5a1743cea961bb8bd62e7fad/original/image.jpeg', url: 'https://1drv.ms/v/c/65dba510307f2d75/IQB0CLNBg4FwQphlXH9zhxstAaIaqn5XLj8PmwAdAO4H5bk?e=dyh4a0' },
+        { kind: 'Portrait', title: 'Booth sessions', role: 'Commercials', img: 'https://imgproxy.gamma.app/resize/quality:80/resizing_type:fit/width:2000/https://cdn.gamma.app/wgazdhl81cgagf7/d033833af41e477385ddc96ebfae8c7f/original/WhatsApp-Image-2026-07-19-at-11.51.15-PM.jpeg', url: 'https://www.linkedin.com/in/sonal-khanna-96869215a' }
+      ],
+      specs: [
+        { k: 'Recording', v: 'Treated home studio; pro booth available on request.' },
+        { k: 'Formats', v: '24-bit WAV at 48kHz (or your spec), MP3, MP4.' },
+        { k: 'Post', v: 'Noise reduction, de-essing, normalization, basic mastering.' },
+        { k: 'Transfer', v: 'WeTransfer, Google Drive or Dropbox links.' }
+      ],
+      steps: [
+        { num: '01', title: 'Brief', body: 'Script, reference tone, platform and deadline.' },
+        { num: '02', title: 'Record', body: 'Guided or self-directed takes, options included.' },
+        { num: '03', title: 'Revise', body: 'Clear revision passes on lines you flag.' },
+        { num: '04', title: 'Master', body: 'Final files optimized for your platform.' }
+      ]
+    };
+  }
+}
+
+</script>
+</body>
+</html>
