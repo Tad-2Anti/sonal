@@ -120,6 +120,13 @@
   .hv36:hover { color:#D8F24B; }
   .hv37 { color:#8C877E; }
   .hv37:hover { color:#D8F24B; }
+  .reel-embed { display:block; width:100%; border:none; height:120px; }
+  @media (max-width: 480px) {
+    .reel-card { padding:22px 20px 20px !important; gap:16px !important; }
+    .reel-descriptor { flex-wrap:wrap; row-gap:4px; }
+    .reel-embed-frame { padding:8px 8px 0 !important; }
+    .reel-embed { height:150px; }
+  }
 </style>
 </head>
 <body>
@@ -333,57 +340,57 @@
 
     <div id="reels-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:24px">
       
-        <div class="hv15" style="display:flex; flex-direction:column; gap:18px; padding:28px 28px 24px; border:2px solid #111010; transition:background 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+        <div class="hv15 reel-card" style="display:flex; flex-direction:column; gap:18px; padding:28px 28px 24px; border:2px solid #111010; transition:background 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
           <div style="display:flex; flex-direction:column; gap:6px">
               <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#6F6A62">English</span>
               <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:28px; letter-spacing:-0.03em">Drama</h3>
             </div>
-          <div style="display:flex; justify-content:space-between; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">
+          <div class="reel-descriptor" style="display:flex; justify-content:space-between; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">
             <span>Emotive · character</span>
             <span>Listen</span>
           </div>
-          <div style="border-radius:12px; overflow:hidden; background:#111010; padding:10px 10px 0">
+          <div class="reel-embed-frame" style="border-radius:12px; overflow:hidden; background:#111010; padding:10px 10px 0">
             <div style="display:flex; align-items:center; gap:8px; padding:2px 4px 10px; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:#D8F24B">
               <span style="width:6px; height:6px; background:#D8F24B; border-radius:999px; display:block"></span>
               Press play
             </div>
-            <iframe src="https://drive.google.com/file/d/1WWbfDGvBr20WOnIlU7I_PTtbcHsHpfHg/preview" width="100%" height="120" style="display:block; border:none" title="Eng Drama Snippet audio player"></iframe>
+            <iframe src="https://drive.google.com/file/d/1WWbfDGvBr20WOnIlU7I_PTtbcHsHpfHg/preview" class="reel-embed" loading="lazy" title="Eng Drama Snippet audio player"></iframe>
           </div>
         </div>
 
-        <div class="hv16" style="display:flex; flex-direction:column; gap:18px; padding:28px 28px 24px; border:2px solid #111010; transition:background 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+        <div class="hv16 reel-card" style="display:flex; flex-direction:column; gap:18px; padding:28px 28px 24px; border:2px solid #111010; transition:background 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
           <div style="display:flex; flex-direction:column; gap:6px">
               <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#6F6A62">Hindi</span>
               <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:28px; letter-spacing:-0.03em">Drama</h3>
             </div>
-          <div style="display:flex; justify-content:space-between; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">
+          <div class="reel-descriptor" style="display:flex; justify-content:space-between; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">
             <span>Emotive · lip-sync</span>
             <span>Listen</span>
           </div>
-          <div style="border-radius:12px; overflow:hidden; background:#111010; padding:10px 10px 0">
+          <div class="reel-embed-frame" style="border-radius:12px; overflow:hidden; background:#111010; padding:10px 10px 0">
             <div style="display:flex; align-items:center; gap:8px; padding:2px 4px 10px; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:#D8F24B">
               <span style="width:6px; height:6px; background:#D8F24B; border-radius:999px; display:block"></span>
               Press play
             </div>
-            <iframe src="https://drive.google.com/file/d/1jVjkAmEDeQNPbs3mKFUHFjv8yAvWDkN-/preview" width="100%" height="120" style="display:block; border:none" title="Hindi Drama Snippet audio player"></iframe>
+            <iframe src="https://drive.google.com/file/d/1jVjkAmEDeQNPbs3mKFUHFjv8yAvWDkN-/preview" class="reel-embed" loading="lazy" title="Hindi Drama Snippet audio player"></iframe>
           </div>
         </div>
 
-        <div class="hv17" style="display:flex; flex-direction:column; gap:18px; padding:28px 28px 24px; border:2px solid #111010; transition:background 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
+        <div class="hv17 reel-card" style="display:flex; flex-direction:column; gap:18px; padding:28px 28px 24px; border:2px solid #111010; transition:background 300ms ease; animation:sq-rise 640ms cubic-bezier(.2,.8,.2,1) both">
           <div style="display:flex; flex-direction:column; gap:6px">
               <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#6F6A62">English + Hindi</span>
               <h3 style="margin:0; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:28px; letter-spacing:-0.03em">Commercial</h3>
             </div>
-          <div style="display:flex; justify-content:space-between; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">
+          <div class="reel-descriptor" style="display:flex; justify-content:space-between; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#6F6A62">
             <span>Bright · persuasive</span>
             <span>Listen</span>
           </div>
-          <div style="border-radius:12px; overflow:hidden; background:#111010; padding:10px 10px 0">
+          <div class="reel-embed-frame" style="border-radius:12px; overflow:hidden; background:#111010; padding:10px 10px 0">
             <div style="display:flex; align-items:center; gap:8px; padding:2px 4px 10px; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:#D8F24B">
               <span style="width:6px; height:6px; background:#D8F24B; border-radius:999px; display:block"></span>
               Press play
             </div>
-            <iframe src="https://drive.google.com/file/d/1h54zdr_zSN480PZsbN-C3Kjiz4Vm6ncg/preview" width="100%" height="120" style="display:block; border:none" title="Eng & Hindi Commercial audio player"></iframe>
+            <iframe src="https://drive.google.com/file/d/1h54zdr_zSN480PZsbN-C3Kjiz4Vm6ncg/preview" class="reel-embed" loading="lazy" title="Eng & Hindi Commercial audio player"></iframe>
           </div>
         </div>
 
